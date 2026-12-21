@@ -19,3 +19,5 @@ jobs:
         run: python research/benchmark.py baseline
       - name: Expanded synthetic repetitions (1000 cases)
         run: python research/benchmark.py baseline --seed 2027 --repeats 125
+      - name: Hybrid evidence gate regression
+        run: python research/hybrid.py
