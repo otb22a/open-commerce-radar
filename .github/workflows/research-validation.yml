@@ -1,0 +1,21 @@
+name: Research validation
+on:
+  push:
+    branches: ['research/evidence-reliability-pilot']
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Original pilot
+        run: python research/benchmark.py baseline
+      - name: Expanded synthetic repetitions (1000 cases)
+        run: python research/benchmark.py baseline --seed 2027 --repeats 125
