@@ -1,0 +1,47 @@
+{
+  "seed": 2026,
+  "repeats": 20,
+  "method": "baseline",
+  "cases": 160,
+  "valid_predictions": 160,
+  "exact_matches": 160,
+  "exact_accuracy": 1.0,
+  "cases_with_uncorroborated_quantity": 0,
+  "uncorroborated_quantity_rate": 0.0,
+  "uncorroborated_quantity_fields": 0,
+  "non_review_cases": 100,
+  "by_scenario": {
+    "matched": {
+      "cases": 20,
+      "exact": 20
+    },
+    "difference": {
+      "cases": 20,
+      "exact": 20
+    },
+    "missing_expected": {
+      "cases": 20,
+      "exact": 20
+    },
+    "missing_counted": {
+      "cases": 20,
+      "exact": 20
+    },
+    "duplicate_expected": {
+      "cases": 20,
+      "exact": 20
+    },
+    "invalid_counted": {
+      "cases": 20,
+      "exact": 20
+    },
+    "malformed_expected": {
+      "cases": 20,
+      "exact": 20
+    },
+    "zero_vs_missing": {
+      "cases": 20,
+      "exact": 20
+    }
+  }
+}
