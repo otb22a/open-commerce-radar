@@ -1,7 +1,10 @@
 """Offline evidence gate; no model calls or gold labels used by the gate."""
 import argparse
 import json
-from benchmark import baseline, cases, evaluate, read_predictions, FIELDS
+if __package__:
+    from .benchmark import baseline, cases, evaluate, read_predictions, FIELDS
+else:
+    from benchmark import baseline, cases, evaluate, read_predictions, FIELDS
 
 REVIEW = dict(status="review", expected=None, counted=None, difference=None)
 

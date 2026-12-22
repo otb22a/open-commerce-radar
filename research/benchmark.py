@@ -1,6 +1,7 @@
 """Reproducible synthetic inventory evidence benchmark (no network, no customer data)."""
 from __future__ import annotations
 import argparse
+import csv
 import json
 import random
 import tempfile
@@ -55,7 +56,10 @@ def baseline(case):
         e, c = Path(tmp)/"expected.csv", Path(tmp)/"counted.csv"
         e.write_text(case["expected_csv"], encoding="utf-8")
         c.write_text(case["counted_csv"], encoding="utf-8")
-        report = audit(e, c)
+        try:
+            report = audit(e, c)
+        except (ValueError, UnicodeError, csv.Error):
+            return dict(status="review", expected=None, counted=None, difference=None)
     row = next((r for r in report["results"] if r["sku"] == case["sku"]), None)
     if row is None:
         return dict(status="review", expected=None, counted=None, difference=None)

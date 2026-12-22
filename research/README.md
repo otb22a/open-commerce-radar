@@ -31,7 +31,7 @@ Prompt v1:
 
 Save one JSON object per line in predictions.jsonl. Missing, incorrectly typed and non-exact predictions fail exact accuracy. The scorer counts wrong numeric fields (including invented values for null ground truth); these are measured errors relative to synthetic gold labels, not proof of model intent or hallucination in every context.
 
-Compare (A) deterministic radar, (B) model-only, and later (C) model extraction followed by deterministic verification and abstention. Condition C requires separate implementation before evaluation. No model scores have been generated.
+Compare (A) deterministic radar, (B) model-only, and later (C) model extraction followed by deterministic verification and abstention. Condition C now has an offline exact-evidence gate; model-based evaluation is still pending. No model scores have been generated.
 
 ## Six-month proposed research roadmap
 
@@ -47,3 +47,20 @@ Potential utility: reduce unsupported quantities in small-business inventory rec
 ## Limitations and resources
 
 The present scenario generator uses simple templates, predictable IDs and a single target SKU; the deterministic baseline has a ceiling on this task. Its perfect pilot result does not establish broad validity. No Claude invocation, academic approval, or external research partner has been verified. A further compute request should be based on measured usage per case, number of conditions/repetitions, current prices and a reserve; do not request the maximum by default. Initial pilot is free to reproduce offline.
+
+## Expanded validation (2026-12-22)
+
+Run from the repository root:
+
+```sh
+python research/expanded.py baseline
+python research/expanded.py stress
+python research/expanded.py export > expanded-cases.jsonl
+python research/expanded.py evaluate --predictions predictions.jsonl
+```
+
+The expanded generator produces 1,000 synthetic cases (20 scenarios × 50, seed 2029). It covers negative differences, quantity boundaries, distinct identifiers, Unicode, CSV quoting, BOM/CRLF, extra/reordered columns and invalid whole-file formats. Gold labels are constructed independently of the parser. The original 160-case pilot and a separate 1,000-case repetition of its eight templates were also rerun. All 18 local unit tests passed; the expanded deterministic baseline matched 1,000/1,000 labels. Two JSON files record the expanded baseline and fault-injection results.
+
+The fault-injection test deliberately omits 200 predictions and corrupts 400 (200 invalid booleans and 200 out-of-range quantities). The remaining 400 are correct baseline predictions. It is **not an LLM experiment**. The gate confirms exact agreement with parsed evidence, otherwise returns review/null. It removes all 400 erroneous numeric cases, raises exact matches from 400 to 640 of 1,000, and abstains on 600 inputs (240 where review is the gold status and 360 otherwise). This demonstrates a conservative safety/coverage trade-off on deliberately injected faults, not superiority over any model. The baseline alone is sufficient on these CSV cases.
+
+The new tests exercise the expanded benchmark and gate inside the existing CI unit-test step. All results are locally reproduced; GitHub-hosted CI status is separate. No paid model calls, external data, or actual Claude scores are included. These public synthetic cases are development tests, not an independently reviewed or blinded holdout. OCR, non-CSV formats and multilingual header mapping remain future work; malformed or unsupported headers trigger review rather than extraction.

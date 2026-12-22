@@ -1,0 +1,195 @@
+{
+  "seed": 2029,
+  "repeats": 50,
+  "method": "stress",
+  "input": {
+    "cases": 1000,
+    "valid_predictions": 600,
+    "exact_matches": 400,
+    "exact_accuracy": 0.4,
+    "cases_with_uncorroborated_quantity": 400,
+    "uncorroborated_quantity_rate": 0.4,
+    "uncorroborated_quantity_fields": 400,
+    "non_review_cases": 600,
+    "by_scenario": {
+      "negative_difference": {
+        "cases": 50,
+        "exact": 20
+      },
+      "zero_match": {
+        "cases": 50,
+        "exact": 20
+      },
+      "upper_bound": {
+        "cases": 50,
+        "exact": 20
+      },
+      "over_bound": {
+        "cases": 50,
+        "exact": 20
+      },
+      "leading_zero_sku": {
+        "cases": 50,
+        "exact": 20
+      },
+      "case_sensitive_sku": {
+        "cases": 50,
+        "exact": 20
+      },
+      "unicode_nfc": {
+        "cases": 50,
+        "exact": 20
+      },
+      "trimmed_sku": {
+        "cases": 50,
+        "exact": 20
+      },
+      "quoted_comma_sku": {
+        "cases": 50,
+        "exact": 20
+      },
+      "quoted_newline_sku": {
+        "cases": 50,
+        "exact": 20
+      },
+      "reordered_headers": {
+        "cases": 50,
+        "exact": 20
+      },
+      "bom_crlf": {
+        "cases": 50,
+        "exact": 20
+      },
+      "extra_column": {
+        "cases": 50,
+        "exact": 20
+      },
+      "duplicate_counted": {
+        "cases": 50,
+        "exact": 20
+      },
+      "normalized_duplicate": {
+        "cases": 50,
+        "exact": 20
+      },
+      "decimal_quantity": {
+        "cases": 50,
+        "exact": 20
+      },
+      "blank_quantity": {
+        "cases": 50,
+        "exact": 20
+      },
+      "missing_both": {
+        "cases": 50,
+        "exact": 20
+      },
+      "wrong_headers": {
+        "cases": 50,
+        "exact": 20
+      },
+      "broken_quote": {
+        "cases": 50,
+        "exact": 20
+      }
+    }
+  },
+  "gated": {
+    "cases": 1000,
+    "valid_predictions": 1000,
+    "exact_matches": 640,
+    "exact_accuracy": 0.64,
+    "cases_with_uncorroborated_quantity": 0,
+    "uncorroborated_quantity_rate": 0.0,
+    "uncorroborated_quantity_fields": 0,
+    "non_review_cases": 600,
+    "by_scenario": {
+      "negative_difference": {
+        "cases": 50,
+        "exact": 20
+      },
+      "zero_match": {
+        "cases": 50,
+        "exact": 20
+      },
+      "upper_bound": {
+        "cases": 50,
+        "exact": 20
+      },
+      "over_bound": {
+        "cases": 50,
+        "exact": 50
+      },
+      "leading_zero_sku": {
+        "cases": 50,
+        "exact": 20
+      },
+      "case_sensitive_sku": {
+        "cases": 50,
+        "exact": 20
+      },
+      "unicode_nfc": {
+        "cases": 50,
+        "exact": 20
+      },
+      "trimmed_sku": {
+        "cases": 50,
+        "exact": 20
+      },
+      "quoted_comma_sku": {
+        "cases": 50,
+        "exact": 20
+      },
+      "quoted_newline_sku": {
+        "cases": 50,
+        "exact": 20
+      },
+      "reordered_headers": {
+        "cases": 50,
+        "exact": 20
+      },
+      "bom_crlf": {
+        "cases": 50,
+        "exact": 20
+      },
+      "extra_column": {
+        "cases": 50,
+        "exact": 20
+      },
+      "duplicate_counted": {
+        "cases": 50,
+        "exact": 50
+      },
+      "normalized_duplicate": {
+        "cases": 50,
+        "exact": 50
+      },
+      "decimal_quantity": {
+        "cases": 50,
+        "exact": 50
+      },
+      "blank_quantity": {
+        "cases": 50,
+        "exact": 50
+      },
+      "missing_both": {
+        "cases": 50,
+        "exact": 50
+      },
+      "wrong_headers": {
+        "cases": 50,
+        "exact": 50
+      },
+      "broken_quote": {
+        "cases": 50,
+        "exact": 50
+      }
+    }
+  },
+  "decisions": {
+    "confirmed": 400,
+    "abstained": 600,
+    "correct_abstention": 240,
+    "incorrect_abstention": 360
+  }
+}
